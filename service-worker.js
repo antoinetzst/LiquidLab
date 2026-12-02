@@ -6,7 +6,7 @@
     Incrémente cette version à chaque mise à jour
     (garder la même valeur que APP_VERSION dans index.html).
 */
-const APP_VERSION = "4.0.0";
+const APP_VERSION = "4.1.0";
 
 const CACHE_NAME = "liquidlab-v" + APP_VERSION;
 
@@ -149,13 +149,18 @@ function offlineResponse() {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LiquidLab hors ligne</title>
 <style>
+    :root { color-scheme: light dark; }
     body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 30px; box-sizing: border-box;
-           background: #080d18; color: white; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; text-align: center; }
+           background: #f3efe9; color: #1e1b18; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; text-align: center; }
     div { max-width: 420px; }
-    h1 { font-size: 24px; }
-    p { color: #9ba8bd; line-height: 1.5; }
-    button { margin-top: 10px; border: 0; border-radius: 14px; padding: 13px 20px; font: inherit; font-weight: 700;
-             color: white; background: linear-gradient(135deg, #4c90ff, #775aed); }
+    h1 { font-size: 26px; letter-spacing: -.5px; }
+    p { color: #877d75; line-height: 1.5; }
+    button { margin-top: 10px; border: 0; border-radius: 16px; padding: 14px 22px; font: inherit; font-weight: 700;
+             color: white; background: linear-gradient(135deg, #ee5f1b, #ff9b3d); }
+    @media (prefers-color-scheme: dark) {
+        body { background: #121013; color: #f6f1ea; }
+        p { color: #a0968e; }
+    }
 </style>
 </head>
 <body>

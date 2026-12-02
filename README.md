@@ -30,6 +30,15 @@ L'application fonctionne entièrement côté navigateur, sans serveur applicatif
 - 🪄 Ajustement automatique de la quantité d'arôme au stock disponible
 - ↻ « Refaire » une préparation depuis l'historique
 
+## 🆕 Nouveautés 4.1
+
+- 🚭 **Sans tabac** : jours depuis la dernière cigarette, cigarettes évitées, économie nette (tabac non acheté − coût réel de la vape), caps franchis.
+- 📉 **Réduire la nicotine** : objectif progressif sur 4 semaines à 6 mois ; LiquidLab propose le taux du jour dans Préparer, avec courbe de progression.
+- ⏳ **Maturation** : durée conseillée par arôme, liquides « au repos » sur l'accueil, alerte quand ils sont prêts, rappel dans le Calendrier (.ics).
+- 🎙️ **Raccourcis & Siri** : adresses `?action=refill`, `?action=refill&ml=1`, `?action=coil`, `?tab=prepare` à utiliser dans l'app Raccourcis (Siri, Toucher le dos, icône, widget).
+  Sur iPhone, Safari et l'app installée sur l'écran d'accueil ont des données séparées : les raccourcis ouvrent Safari.
+- 📅 Rappel de la date de commande dans le Calendrier.
+
 ## 🆕 Nouveautés 4.0 — refonte de l'interface
 
 LiquidLab 4 est pensé autour des gestes du quotidien :
@@ -199,7 +208,7 @@ Lors d'une mise à jour importante de l'application, penser à changer le nom/ve
 Exemple :
 
 ```javascript
-const APP_VERSION = "4.0.0"; // à garder identique dans index.html
+const APP_VERSION = "4.1.0"; // à garder identique dans index.html
 ```
 
 ## 📱 Saisie sur iPhone

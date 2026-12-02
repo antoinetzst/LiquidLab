@@ -44,6 +44,18 @@
       ]
     },
     {
+      "name": "Nouvelle résistance",
+      "short_name": "Résistance",
+      "url": "./?action=coil",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
       "name": "Préparer un liquide",
       "short_name": "Préparer",
       "url": "./?tab=prepare",

@@ -849,6 +849,64 @@ details.options summary .muted { font-weight: 500; font-size: 14px; }
 .foot { text-align: center; color: var(--muted); font-size: 12px; line-height: 1.6; margin: 26px 10px 0; }
 .foot a { color: var(--accent); text-decoration: none; }
 
+/* =========================================================
+   PROGRÈS, MATURATION, RACCOURCIS
+========================================================= */
+
+.group-label { margin: 22px 6px 8px; font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; }
+.group-label:first-child { margin-top: 0; }
+
+.chart { width: 100%; height: auto; display: block; margin-top: 8px; }
+.chart .grid-line { stroke: var(--line); stroke-width: 1; }
+.chart .plan { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 6 6; fill: none; stroke-linecap: round; }
+.chart .done { stroke: var(--accent); stroke-width: 3; fill: none; stroke-linecap: round; }
+.chart .today { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; }
+.chart .pt { fill: var(--c-booster); }
+.chart text { fill: var(--muted); font-size: 11px; font-family: var(--font); }
+
+.legend-inline { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 6px; }
+.legend-inline i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; background: var(--accent); }
+.legend-inline i.dot-pt { width: 8px; height: 8px; border-radius: 50%; background: var(--c-booster); }
+
+.plan-strip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    padding: 11px 12px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    font-size: 14px;
+}
+
+.plan-strip b { font-family: var(--num); }
+.plan-strip .btn { margin-left: auto; }
+
+.steep-row .bar { margin-top: 6px; }
+.steep-row .bar > span { background: var(--c-booster); }
+.steep-row.ready .bar > span { background: var(--good); }
+
+.big-stat { font-family: var(--num); font-size: 52px; font-weight: 800; letter-spacing: -1.6px; line-height: 1; }
+.big-stat small { font-size: 18px; color: var(--muted); font-weight: 700; letter-spacing: 0; }
+
+.code {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--surface-2);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    text-align: left;
+    word-break: break-all;
+    color: var(--ink);
+}
+
+ol.steps { margin: 0; padding-left: 20px; line-height: 1.6; font-size: 15px; }
+ol.steps li + li { margin-top: 4px; }
+
 @media (min-width: 700px) {
     body { padding-top: 30px; }
     .screen-title { font-size: 36px; }
@@ -890,6 +948,8 @@ details.options summary .muted { font-weight: 500; font-size: 14px; }
     <div class="quick" id="quickRefills"></div>
 
     <div class="alerts" id="homeAlerts" style="margin-top:14px"></div>
+
+    <div id="steepBox"></div>
 
     <div class="card coil" id="coilCard" style="margin-top:12px"></div>
 
@@ -933,6 +993,7 @@ details.options summary .muted { font-weight: 500; font-size: 14px; }
             <button type="button" onclick="stepNicotine(0.5)" aria-label="Plus de nicotine">+</button>
         </div>
         <div class="chips" id="nicChips" style="justify-content:center;margin-top:14px"></div>
+        <div id="planBox"></div>
     </div>
 
     <details class="card options" style="margin-top:12px" id="optionsBox">
@@ -1004,7 +1065,7 @@ details.options summary .muted { font-weight: 500; font-size: 14px; }
         </div>
     </div>
 
-    <div class="list" id="moreMenu"></div>
+    <div id="moreMenu"></div>
 
     <div class="foot">
         LiquidLab n'encourage pas la consommation de produits contenant de la nicotine.
@@ -1132,6 +1193,39 @@ details.options summary .muted { font-weight: 500; font-size: 14px; }
 </section>
 
 
+<!-- ----- Réduction de nicotine ----- -->
+
+<section class="screen" id="nicotine">
+    <button class="back" type="button" onclick="go('more')">‹ Plus</button>
+    <div class="screen-head" style="margin-top:0">
+        <h1 class="screen-title">Réduire la nicotine</h1>
+    </div>
+    <div id="nicotineBody"></div>
+</section>
+
+
+<!-- ----- Sans tabac ----- -->
+
+<section class="screen" id="quit">
+    <button class="back" type="button" onclick="go('more')">‹ Plus</button>
+    <div class="screen-head" style="margin-top:0">
+        <h1 class="screen-title">Sans tabac</h1>
+    </div>
+    <div id="quitBody"></div>
+</section>
+
+
+<!-- ----- Raccourcis ----- -->
+
+<section class="screen" id="shortcuts">
+    <button class="back" type="button" onclick="go('more')">‹ Plus</button>
+    <div class="screen-head" style="margin-top:0">
+        <h1 class="screen-title">Raccourcis & Siri</h1>
+    </div>
+    <div id="shortcutsBody"></div>
+</section>
+
+
 <!-- ----- Réglages ----- -->
 
 <section class="screen" id="settings">
@@ -1185,7 +1279,7 @@ details.options summary .muted { font-weight: 500; font-size: 14px; }
    CONFIG
 ========================================================= */
 
-const APP_VERSION = "4.0.0";
+const APP_VERSION = "4.1.0";
 
 const STORAGE_KEY = "liquidLab.v2";          // inchangé : données compatibles
 const LEGACY_STORAGE_KEY = "liquidLab.v1";
@@ -1239,8 +1333,13 @@ const DEFAULT_DATA = {
     lastSave: null,
     lastNicotine: 3,
     prefs: { lastAromaId: null, lastExport: null },
+    quit: null,        // { date, cigsPerDay, packPrice, cigsPerPack }
+    reduction: null,   // { start, end, from, to }
     usage: clone(DEFAULT_USAGE)
 };
+
+const STEEP_PRESETS = [0, 3, 7, 14];
+const QUIT_MILESTONES = [[1, "1 jour"], [3, "3 jours"], [7, "1 semaine"], [14, "2 semaines"], [30, "1 mois"], [90, "3 mois"], [180, "6 mois"], [365, "1 an"], [730, "2 ans"], [1825, "5 ans"]];
 
 
 /* =========================================================
@@ -1328,7 +1427,9 @@ function kv(label, value, cls = "", rowCls = "") {
     return `<div class="kv ${rowCls}"><span>${label}</span><b class="${cls}">${value}</b></div>`;
 }
 
-function haptic() { try { navigator.vibrate?.(12); } catch {} }
+function haptic() {
+    try { if (navigator.userActivation?.hasBeenActive !== false) navigator.vibrate?.(12); } catch {}
+}
 
 
 /* =========================================================
@@ -1366,7 +1467,8 @@ function normalizeData(input) {
                 id: a.id || uid(),
                 name: String(a.name || "Arôme"),
                 stockMl: Math.max(0, Number(a.stockMl) || 0),
-                percent: Math.max(.1, Number(a.percent) || 15)
+                percent: Math.max(.1, Number(a.percent) || 15),
+                steepDays: Math.max(0, Math.round(Number(a.steepDays) || 0))
             }))
             : [],
         lastNicotine: Number(input.lastNicotine) >= 0 ? Number(input.lastNicotine) : 3,
@@ -1375,8 +1477,27 @@ function normalizeData(input) {
             : [],
         lastSave: input.lastSave || null,
         prefs: { lastAromaId: prefs.lastAromaId || null, lastExport: prefs.lastExport || null },
+        quit: normalizeQuit(input.quit),
+        reduction: normalizeReduction(input.reduction),
         usage: normalizeUsage(input.usage)
     };
+}
+
+function normalizeQuit(q) {
+    if (!q || typeof q !== "object" || isNaN(new Date(q.date))) return null;
+    return {
+        date: q.date,
+        cigsPerDay: Math.max(0.1, Number(q.cigsPerDay) || 10),
+        packPrice: Math.max(0, Number(q.packPrice) || 0),
+        cigsPerPack: Math.max(1, Math.round(Number(q.cigsPerPack) || 20))
+    };
+}
+
+function normalizeReduction(r) {
+    if (!r || typeof r !== "object" || isNaN(new Date(r.start)) || isNaN(new Date(r.end))) return null;
+    const from = Number(r.from), to = Number(r.to);
+    if (!(from >= 0 && to >= 0) || new Date(r.end) <= new Date(r.start)) return null;
+    return { start: r.start, end: r.end, from, to };
 }
 
 function normalizeUsage(input) {
@@ -1600,7 +1721,7 @@ const cs = {                       // formulaire « Préparer »
 const hs = { q: "", status: "all", limit: 30 };
 let journalLimit = 40;
 
-const SUBPAGES = ["history", "money", "journal", "backup", "settings"];
+const SUBPAGES = ["history", "money", "journal", "backup", "settings", "nicotine", "quit", "shortcuts"];
 let currentPage = "home";
 
 function go(page) {
@@ -1887,7 +2008,7 @@ function renderHome() {
         alerts.push({ cls: "bad", icon: "🔥", title: "Résistance en fin de vie", text: "Change-la si le goût devient brûlé ou fade.", action: "logCoilChange()" });
     }
     if (plan?.orderNow) {
-        alerts.push({ cls: "bad", icon: "🛒", title: "Commande à passer maintenant", text: `Rupture de ${plan.limiting.label.toLowerCase()} vers le ${formatDay(plan.exhaustDate)}.`, action: "openOrderSheet()" });
+        alerts.push({ cls: "bad", icon: "🛒", title: "Commande à passer maintenant", text: `Rupture de ${plan.limiting.label.toLowerCase()} vers le ${formatDay(plan.exhaustDate)}`, action: "openOrderSheet()" });
     }
     else if (plan && plan.daysUntilOrder <= 3) {
         alerts.push({ cls: "warn", icon: "🛒", title: `Commander avant le ${formatDay(plan.orderDate)}`, text: `Il te reste ${formatDuration(plan.daysUntilOrder)}.`, action: "openOrderSheet()" });
@@ -1898,8 +2019,15 @@ function renderHome() {
     if (!s.mlPerDay) {
         alerts.push({ cls: "info", icon: "📈", title: "Indique ton rythme", text: "Quelques ml par jour suffisent pour prévoir commande et changement de résistance.", action: "openRateSheet()" });
     }
-    if (!s.lastCoil && u.events.length === 0) {
+    if (dataIsEmpty()) {
         alerts.push({ cls: "info", icon: "👋", title: "Bienvenue", text: "Touche « J'ai rechargé » à chaque réservoir rempli : LiquidLab s'occupe du reste.", action: "" });
+    }
+    for (const h of steepingEntries().filter(x => x.ready && daysBetween(x.h.readyAt) < 2)) {
+        alerts.push({ cls: "info", icon: "✨", title: `${esc(h.h.aromaName)} est prêt`, text: `Ta préparation de ${fmt(h.h.finalVolume)} ml a fini de maturer.`, action: `openSteepSheet(${jsArg(h.h.id)})` });
+    }
+    const plan2 = reductionTarget();
+    if (plan2?.done && data.reduction) {
+        alerts.push({ cls: "info", icon: "🎉", title: "Objectif de nicotine atteint", text: `Tu es à ${fmt(data.reduction.to, 1)} mg/ml. Bravo !`, action: "go('nicotine')" });
     }
     if (backupReminderDue()) {
         alerts.push({ cls: "", icon: "💾", title: "Sauvegarde conseillée", text: data.prefs.lastExport ? `Dernière il y a ${formatDuration(daysBetween(data.prefs.lastExport))}.` : "Tu n'as jamais exporté tes données.", action: "shareBackup()" });
@@ -1942,12 +2070,38 @@ function renderHome() {
 
     /* Tuiles */
     const readyDays = s.mlPerDay ? u.readyLiquidMl / s.mlPerDay : null;
+    const steepingMl = steepingEntries().filter(x => !x.ready).reduce((t, x) => t + (Number(x.h.finalVolume) || 0), 0);
+
+    /* Maturation en cours */
+    const steeping = steepingEntries();
+    setHTML("steepBox", steeping.length ? `
+        <div class="section-title" style="margin-top:20px"><span>Au repos</span></div>
+        <div class="list">${steeping.map(steepRow).join("")}</div>` : "");
+
+    /* Tuiles de progrès (seulement si configurées) */
+    const quitStats = getQuitStats();
+    const red = reductionTarget();
+
+    const progressTiles =
+        (quitStats ? `
+            <button class="tile" type="button" onclick="go('quit')">
+                <span class="t-label">🚭 Sans tabac</span>
+                <span class="t-value">${fmt(Math.floor(quitStats.days), 0)} <small class="muted" style="font-size:15px">j</small></span>
+                <span class="t-sub ${quitStats.net >= 0 ? "good" : ""}">${quitStats.net >= 0 ? "+" : ""}${euro(quitStats.net)} économisés</span>
+            </button>` : "") +
+        (red ? `
+            <button class="tile" type="button" onclick="go('nicotine')">
+                <span class="t-label">📉 Nicotine</span>
+                <span class="t-value">${fmt(red.value, 1)} <small class="muted" style="font-size:15px">mg</small></span>
+                <span class="t-sub">${red.done ? "objectif atteint 🎉" : `objectif ${fmt(data.reduction.to, 1)} · ${Math.round(red.progress * 100)} %`}</span>
+            </button>` : "");
 
     setHTML("homeTiles", `
+        ${progressTiles}
         <button class="tile" type="button" onclick="openReadySheet()">
             <span class="t-label">🧪 Liquide prêt</span>
             <span class="t-value">${fmt(u.readyLiquidMl, 0)} <small class="muted" style="font-size:15px">ml</small></span>
-            <span class="t-sub">${readyDays !== null ? `≈ ${formatDuration(readyDays)}` : "déjà préparé"}</span>
+            <span class="t-sub">${steepingMl > 0 ? `dont ${fmt(Math.min(steepingMl, u.readyLiquidMl), 0)} ml au repos` : readyDays !== null ? `≈ ${formatDuration(readyDays)}` : "déjà préparé"}</span>
         </button>
         <button class="tile" type="button" onclick="go('money')">
             <span class="t-label">🐷 À mettre de côté</span>
@@ -2300,6 +2454,18 @@ function renderPrepare() {
         `<button class="chip ${cs.nic === v ? "on" : ""}" type="button" onclick="setNicotine(${v})">${v}</button>`).join(""));
     $("mixNicotine").classList.toggle("invalid", !(cs.nic >= 0 && cs.nic <= BOOSTER_STRENGTH));
 
+    /* Plan de réduction */
+    const red = reductionTarget();
+    setHTML("planBox", red
+        ? `<div class="plan-strip">
+               <span>📉</span>
+               <span>Plan de réduction : <b>${fmt(red.value, 1)} mg/ml</b> aujourd'hui</span>
+               ${cs.nic === red.value
+                   ? '<span class="pill good" style="margin-left:auto">✓ appliqué</span>'
+                   : `<button class="btn small primary" type="button" onclick="setNicotine(${red.value})">Utiliser</button>`}
+           </div>`
+        : `<button class="link small" type="button" style="display:block;margin:12px auto 0" onclick="go('nicotine')">📉 Me fixer un objectif de réduction</button>`);
+
     /* Options */
     $("segAll").classList.toggle("on", cs.useAll);
     $("segCustom").classList.toggle("on", !cs.useAll);
@@ -2504,12 +2670,26 @@ function renderPrep() {
     }
 
     const thrown = prep.status === "Jeté";
+    const saved = data.history.find(x => x.id === prep.historyId);
+    const steep = saved?.steepDays || 0;
+
     setHTML("prepContent", `
-        <div style="font-size:72px">${thrown ? "🗑" : "✅"}</div>
-        <h2>${thrown ? "Perte enregistrée" : "C'est prêt !"}</h2>
+        <div style="font-size:72px">${thrown ? "🗑" : steep ? "⏳" : "✅"}</div>
+        <h2>${thrown ? "Perte enregistrée" : steep ? "À laisser reposer" : "C'est prêt !"}</h2>
         <p>${thrown
             ? "Les ingrédients ont été retirés du stock."
-            : `${fmt(prep.mix.finalVolume)} ml de ${esc(prep.aromaName)} ajoutés à ton liquide prêt. Les stocks sont à jour.`}</p>`);
+            : steep
+                ? `${fmt(prep.mix.finalVolume)} ml de ${esc(prep.aromaName)}, prêts le <b>${formatDay(new Date(saved.readyAt))}</b><br>Les stocks sont à jour.`
+                : `${fmt(prep.mix.finalVolume)} ml de ${esc(prep.aromaName)} ajoutés à ton liquide prêt. Les stocks sont à jour.`}</p>
+        ${thrown ? "" : `
+            <div class="card">
+                <div class="muted small" style="font-weight:650;margin-bottom:10px">Temps de maturation</div>
+                <div class="seg">
+                    ${STEEP_PRESETS.map(d => `<button type="button" class="${steep === d ? "on" : ""}" onclick="setPrepSteep(${d})">${d ? `${d} j` : "Aucun"}</button>`).join("")}
+                </div>
+                ${steep ? `<button class="btn soft full" style="margin-top:12px" type="button" onclick="steepReminder(${jsArg(prep.historyId)})">📅 Me le rappeler dans le calendrier</button>` : ""}
+                <div class="muted small" style="margin-top:8px">Retenu pour les prochaines préparations de cet arôme.</div>
+            </div>`}`);
     setHTML("prepActions", `<button class="btn primary grow" type="button" onclick="closePreparation(); go('home')">Terminer</button>`);
 }
 
@@ -2534,6 +2714,9 @@ function finishMix(status) {
     const { mix, opt } = prep;
     if (stockErrors(mix, opt, aroma).length) return fail("Le stock n'est plus suffisant");
 
+    const historyId = uid();
+    const steepDays = status === "Conservé" ? (aroma.steepDays || 0) : 0;
+
     commit(status === "Jeté" ? "Mélange jeté enregistré" : "✅ Liquide enregistré", () => {
         data.baseMl -= opt.baseMl;
         data.boosters -= opt.boosterCount;
@@ -2541,8 +2724,10 @@ function finishMix(status) {
         if (status === "Conservé") data.usage.readyLiquidMl += Number(mix.finalVolume) || 0;
 
         data.history.unshift({
-            id: uid(),
+            id: historyId,
             date: new Date().toISOString(),
+            steepDays,
+            readyAt: steepDays > 0 ? new Date(Date.now() + steepDays * DAY_MS).toISOString() : null,
             aromaId: aroma.id,
             aromaName: aroma.name,
             baseMl: opt.baseMl,
@@ -2560,7 +2745,24 @@ function finishMix(status) {
 
     prep.status = status;
     prep.done = true;
+    prep.historyId = historyId;
     prep.i = "end";
+    renderPrep();
+}
+
+/* Change la durée de maturation de la préparation qui vient d'être enregistrée. */
+function setPrepSteep(days) {
+    const h = data.history.find(x => x.id === prep?.historyId);
+    if (!h) return;
+    h.steepDays = days;
+    h.readyAt = days > 0 ? new Date(new Date(h.date).getTime() + days * DAY_MS).toISOString() : null;
+
+    /* Mémorise la durée pour cet arôme */
+    const aroma = data.aromas.find(a => a.id === h.aromaId);
+    if (aroma) aroma.steepDays = days;
+
+    saveData();
+    renderAll();
     renderPrep();
 }
 
@@ -2746,6 +2948,12 @@ function openAromaSheet(id = null) {
                 <button class="chip minus" type="button" onclick="bumpField('arStock', -1)">−1</button>
                 <button class="chip minus" type="button" onclick="$('arStock').value='0'">Vide</button>
             </div>
+            <div class="field" style="margin-top:16px;margin-bottom:0">
+                <span class="label">Temps de maturation conseillé</span>
+                <div class="seg" id="arSteep" data-value="${aroma ? aroma.steepDays : 0}">
+                    ${STEEP_PRESETS.map(d => `<button type="button" class="${(aroma ? aroma.steepDays : 0) === d ? "on" : ""}" onclick="pickSegValue('arSteep', ${d})">${d ? `${d} jours` : "Aucun"}</button>`).join("")}
+                </div>
+            </div>
             <div class="sheet-actions">
                 ${aroma ? `<button class="btn danger" type="button" onclick="removeAroma(${jsArg(aroma.id)})">Supprimer</button>` : ""}
                 <button class="btn primary">Enregistrer</button>
@@ -2764,6 +2972,7 @@ function saveAroma(event, id) {
     const stockRaw = $("arStock").value.trim();
     const stock = stockRaw === "" ? 0 : parseNum(stockRaw);
     const percent = parseNum($("arPct").value);
+    const steepDays = Number($("arSteep").dataset.value) || 0;
 
     if (!name) { $("arName").focus(); return fail("Indique un nom"); }
     if (Number.isNaN(stock) || stock < 0) { $("arStock").focus(); return fail("Stock invalide"); }
@@ -2780,12 +2989,12 @@ function saveAroma(event, id) {
         if (id) {
             const aroma = data.aromas.find(a => a.id === id);
             if (!aroma) return false;
-            Object.assign(aroma, { name, stockMl: stock, percent });
+            Object.assign(aroma, { name, stockMl: stock, percent, steepDays });
             if (cs.aromaId === id) { cs.pct = percent; $("mixAromaPercent").value = fmtInput(percent); }
         }
         else {
             const newId = uid();
-            data.aromas.push({ id: newId, name, stockMl: stock, percent });
+            data.aromas.push({ id: newId, name, stockMl: stock, percent, steepDays });
             if (currentPage === "prepare" && stock > 0) {
                 cs.aromaId = newId;
                 cs.pct = percent;
@@ -2839,7 +3048,8 @@ function openOrderSheet() {
                 : kv("Rien à commander", "—")}
         </div>
 
-        <button class="btn primary full" style="margin-top:16px" type="button" onclick="openOrderConfirm()">J'ai passé la commande</button>
+        ${plan.orderNow ? "" : `<button class="btn soft full" style="margin-top:16px" type="button" onclick="downloadIcs('🛒 Commander pour LiquidLab', ${jsArg(plan.orderDate.toISOString())}, ${jsArg(`Total estimé : ${euro(plan.total)}`)})">📅 Me le rappeler</button>`}
+        <button class="btn primary full" style="margin-top:10px" type="button" onclick="openOrderConfirm()">J'ai passé la commande</button>
     `);
 }
 
@@ -2909,20 +3119,36 @@ function confirmOrder(event) {
 
 function renderMore() {
     const s = getUsageStats();
-    const items = [
-        ["history", "🕘", "Historique", `${plural(data.history.length, "préparation")}`],
-        ["money", "🐷", "Argent", `${euro(s.due.amount)} à mettre de côté · cagnotte ${euro(data.usage.savings)}`],
-        ["journal", "📜", "Journal", `${plural(data.usage.events.length, "événement")}`],
-        ["backup", "💾", "Sauvegarde", data.prefs.lastExport ? `Dernière il y a ${formatDuration(daysBetween(data.prefs.lastExport))}` : "Jamais exportée", backupReminderDue()],
-        ["settings", "⚙️", "Réglages & prix", `Recharge ${fmt(data.usage.tankMl)} ml · résistance ${fmt(data.usage.coilLifeMl)} ml`]
+    const quit = getQuitStats();
+    const red = reductionTarget();
+
+    const groups = [
+        ["Progrès", [
+            ["quit", "🚭", "Sans tabac", quit ? `${plural(Math.floor(quit.days), "jour")} · ${euro(quit.net)} économisés` : "Compteur de jours et d'économies"],
+            ["nicotine", "📉", "Réduire la nicotine", red ? (red.done ? "Objectif atteint 🎉" : `${fmt(red.value, 1)} mg/ml aujourd'hui → ${fmt(data.reduction.to, 1)}`) : "Objectif progressif, taux du jour"]
+        ]],
+        ["Suivi", [
+            ["history", "🕘", "Historique", `${plural(data.history.length, "préparation")}`],
+            ["money", "🐷", "Argent", `${euro(s.due.amount)} à mettre de côté · cagnotte ${euro(data.usage.savings)}`],
+            ["journal", "📜", "Journal", `${plural(data.usage.events.length, "événement")}`]
+        ]],
+        ["Application", [
+            ["shortcuts", "🎙️", "Raccourcis & Siri", "« Dis Siri, j'ai rechargé »"],
+            ["backup", "💾", "Sauvegarde", data.prefs.lastExport ? `Dernière il y a ${formatDuration(daysBetween(data.prefs.lastExport))}` : "Jamais exportée", backupReminderDue()],
+            ["settings", "⚙️", "Réglages & prix", `Recharge ${fmt(data.usage.tankMl)} ml · résistance ${fmt(data.usage.coilLifeMl)} ml`]
+        ]]
     ];
 
-    setHTML("moreMenu", items.map(([page, icon, title, sub, warn]) => `
-        <button class="row" type="button" onclick="go('${page}')">
-            <span class="row-icon">${icon}</span>
-            <span class="row-main"><span class="row-title">${title}</span><div class="row-sub ${warn ? "warn" : ""}">${sub}</div></span>
-            <span class="chev">›</span>
-        </button>`).join(""));
+    setHTML("moreMenu", groups.map(([label, items]) => `
+        <div class="group-label">${label}</div>
+        <div class="list">
+            ${items.map(([page, icon, title, sub, warn]) => `
+                <button class="row" type="button" onclick="go('${page}')">
+                    <span class="row-icon">${icon}</span>
+                    <span class="row-main"><span class="row-title">${title}</span><div class="row-sub ${warn ? "warn" : ""}">${sub}</div></span>
+                    <span class="chev">›</span>
+                </button>`).join("")}
+        </div>`).join(""));
 
     setText("versionLabel", `LiquidLab ${APP_VERSION}${swInfo ? ` · ${swInfo.cache}` : ""}`);
 }
@@ -3528,6 +3754,615 @@ function simulate30Liquids() {
 
 
 /* =========================================================
+   OUTILS PARTAGÉS : SEGMENTS, RAPPELS CALENDRIER
+========================================================= */
+
+function pickSegValue(id, value) {
+    const seg = $(id);
+    seg.dataset.value = value;
+    seg.querySelectorAll("button").forEach((b, i) => {
+        b.classList.toggle("on", b.getAttribute("onclick")?.includes(`, ${value})`));
+    });
+}
+
+/*
+    Crée un événement d'agenda (.ics) d'une journée avec alerte à 9 h.
+    Sur iPhone, Safari propose de l'ajouter au Calendrier.
+*/
+function downloadIcs(title, date, description = "") {
+    const pad = n => String(n).padStart(2, "0");
+    const d = new Date(date);
+    const day = x => `${x.getFullYear()}${pad(x.getMonth() + 1)}${pad(x.getDate())}`;
+    const next = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+    const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+    const text = s => String(s).replace(/\\/g, "\\\\").replace(/[,;]/g, m => "\\" + m).replace(/\n/g, "\\n");
+
+    const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//LiquidLab//FR",
+        "CALSCALE:GREGORIAN",
+        "BEGIN:VEVENT",
+        `UID:${uid()}@liquidlab`,
+        `DTSTAMP:${stamp}`,
+        `DTSTART;VALUE=DATE:${day(d)}`,
+        `DTEND;VALUE=DATE:${day(next)}`,
+        `SUMMARY:${text(title)}`,
+        `DESCRIPTION:${text(description)}`,
+        "BEGIN:VALARM",
+        "TRIGGER:PT9H",
+        "ACTION:DISPLAY",
+        `DESCRIPTION:${text(title)}`,
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+    ].join("\r\n");
+
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "LiquidLab-rappel.ics";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+    toast("📅 Ouvre le fichier pour l'ajouter au Calendrier", { duration: 3500 });
+}
+
+
+/* =========================================================
+   MATURATION
+========================================================= */
+
+/* Préparations au repos, et celles devenues prêtes depuis moins de 2 jours. */
+function steepingEntries() {
+    const now = Date.now();
+
+    return data.history
+        .filter(h => h.status !== "Jeté" && h.readyAt && !isNaN(new Date(h.readyAt)))
+        .map(h => {
+            const start = new Date(h.date).getTime();
+            const end = new Date(h.readyAt).getTime();
+            return {
+                h,
+                ready: end <= now,
+                progress: Math.min(1, Math.max(0, (now - start) / Math.max(1, end - start))),
+                daysLeft: Math.max(0, (end - now) / DAY_MS)
+            };
+        })
+        .filter(x => !x.ready || (now - new Date(x.h.readyAt).getTime()) < 2 * DAY_MS)
+        .sort((a, b) => new Date(a.h.readyAt) - new Date(b.h.readyAt));
+}
+
+function steepRow(x) {
+    return `
+        <button class="row steep-row ${x.ready ? "ready" : ""}" type="button" onclick="openSteepSheet(${jsArg(x.h.id)})">
+            <span class="row-icon">${x.ready ? "✨" : "⏳"}</span>
+            <span class="row-main">
+                <span class="row-title">${esc(x.h.aromaName)} · ${fmt(x.h.finalVolume)} ml</span>
+                <div class="row-sub">${x.ready ? "Prêt à vaper" : `Prêt ${x.daysLeft < 1 ? "aujourd'hui" : `dans ${formatDuration(x.daysLeft)}`} · ${formatDay(new Date(x.h.readyAt))}`}</div>
+                <div class="bar"><span style="width:${Math.round(x.progress * 100)}%"></span></div>
+            </span>
+            <span class="chev">›</span>
+        </button>`;
+}
+
+function openSteepSheet(id) {
+    const h = data.history.find(x => x.id === id);
+    if (!h || !h.readyAt) return;
+    const ready = new Date(h.readyAt) <= new Date();
+
+    openSheet(esc(h.aromaName), `
+        <div class="big-number" style="font-size:34px">${ready ? "Prêt ✨" : formatDay(new Date(h.readyAt))}</div>
+        <p class="muted" style="text-align:center;margin:6px 0 18px">
+            ${fmt(h.finalVolume)} ml préparés ${relativeDay(h.date).toLowerCase()} · ${plural(h.steepDays || 0, "jour")} de maturation
+        </p>
+        ${ready ? "" : `<button class="btn soft full" type="button" onclick="steepReminder(${jsArg(h.id)})">📅 Me le rappeler</button>`}
+        <div class="sheet-actions">
+            ${ready
+                ? `<button class="btn primary" type="button" onclick="dismissSteep(${jsArg(h.id)})">OK, merci</button>`
+                : `<button class="btn" type="button" onclick="dismissSteep(${jsArg(h.id)})">Il est déjà prêt</button>`}
+        </div>`);
+}
+
+function steepReminder(id) {
+    const h = data.history.find(x => x.id === id);
+    if (!h?.readyAt) return;
+    downloadIcs(`💧 ${h.aromaName} est prêt`, h.readyAt, `${fmt(h.finalVolume)} ml préparés avec LiquidLab ont fini de maturer.`);
+}
+
+/* Marque la préparation comme prête (et la retire de l'accueil). */
+function dismissSteep(id) {
+    const h = data.history.find(x => x.id === id);
+    if (!h) return;
+    closeSheet();
+    commit(null, () => {
+        h.readyAt = new Date(Date.now() - 3 * DAY_MS).toISOString();
+    }, { undo: false });
+}
+
+
+/* =========================================================
+   PLAN DE RÉDUCTION DE NICOTINE
+========================================================= */
+
+function reductionTarget(date = Date.now()) {
+    const r = data.reduction;
+    if (!r) return null;
+
+    const t0 = new Date(r.start).getTime();
+    const t1 = new Date(r.end).getTime();
+    const progress = Math.min(1, Math.max(0, (date - t0) / (t1 - t0)));
+    const raw = r.from + (r.to - r.from) * progress;
+    const done = progress >= 1;
+
+    return { raw, progress, done, value: done ? r.to : Math.round(raw * 2) / 2 };
+}
+
+/* Prochaine baisse de 0,5 mg/ml et sa date. */
+function nextReductionStep() {
+    const r = data.reduction;
+    const t = reductionTarget();
+    if (!r || !t || t.done || r.from <= r.to) return null;
+
+    const nextValue = t.value - 0.5;
+    if (nextValue < r.to - 1e-9) return null;
+
+    const threshold = nextValue + 0.25;   // en dessous, l'arrondi donne nextValue
+    const k = (r.from - threshold) / (r.from - r.to);
+    const t0 = new Date(r.start).getTime();
+    const t1 = new Date(r.end).getTime();
+
+    return { value: nextValue, date: new Date(t0 + k * (t1 - t0)) };
+}
+
+function renderNicotine() {
+    const r = data.reduction;
+
+    if (!r) {
+        const current = data.history.find(h => h.status !== "Jeté")?.nicotine ?? data.lastNicotine;
+        const from = Math.round((Number(current) || 3) * 2) / 2;
+
+        setHTML("nicotineBody", `
+            <div class="card">
+                <p style="margin:0;line-height:1.5">
+                    Baisse ton taux petit à petit, à ton rythme. À chaque préparation,
+                    LiquidLab te propose <b>le taux du jour</b>, calculé sur une pente douce.
+                </p>
+            </div>
+
+            <form onsubmit="startReduction(event)">
+                <div class="section-title" style="font-size:17px"><span>Ton plan</span></div>
+                <div class="card">
+                    <div class="two">
+                        <div class="field">
+                            <label for="redFrom">Taux actuel (mg/ml)</label>
+                            <input id="redFrom" inputmode="decimal" autocomplete="off" value="${fmtInput(from)}">
+                        </div>
+                        <div class="field">
+                            <label for="redTo">Objectif (mg/ml)</label>
+                            <input id="redTo" inputmode="decimal" autocomplete="off" value="${fmtInput(Math.max(0, Math.round(from)) >= 3 ? Math.round(from / 2 * 2) / 2 : 0)}">
+                        </div>
+                    </div>
+
+                    <span class="label">En combien de temps ?</span>
+                    <div class="seg" id="redWeeks" data-value="8">
+                        ${[4, 8, 12, 24].map(w => `<button type="button" class="${w === 8 ? "on" : ""}" onclick="pickSegValue('redWeeks', ${w})">${w < 12 ? `${w} sem.` : `${w / 4} mois`}</button>`).join("")}
+                    </div>
+                    <div class="muted small" style="margin-top:10px;line-height:1.45">
+                        Une baisse progressive est en général plus facile à tenir. Tu pourras modifier ou arrêter le plan à tout moment.
+                    </div>
+                </div>
+
+                <button class="btn primary full" style="margin-top:14px">Commencer le plan</button>
+            </form>`);
+        return;
+    }
+
+    const t = reductionTarget();
+    const next = nextReductionStep();
+    const end = new Date(r.end);
+
+    setHTML("nicotineBody", `
+        <div class="card" style="text-align:center">
+            <div class="muted small" style="font-weight:650">${t.done ? "Objectif atteint 🎉" : "Taux conseillé aujourd'hui"}</div>
+            <div class="big-stat" style="margin-top:6px">${fmt(t.value, 1)} <small>mg/ml</small></div>
+            <div class="bar good" style="margin:16px 0 8px;height:8px"><span style="width:${Math.round(t.progress * 100)}%"></span></div>
+            <div class="muted small">${fmt(r.from, 1)} → ${fmt(r.to, 1)} mg/ml · ${Math.round(t.progress * 100)} % du chemin</div>
+        </div>
+
+        ${next ? `
+            <div class="note" style="text-align:center">
+                Prochain palier : <b>${fmt(next.value, 1)} mg/ml</b> à partir du ${formatDay(next.date)}
+            </div>` : ""}
+
+        <div class="section-title" style="font-size:17px"><span>Progression</span></div>
+        <div class="card">
+            ${reductionChart()}
+            <div class="legend-inline">
+                <span><i></i>Plan</span>
+                <span><i class="dot-pt"></i>Tes préparations</span>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+            ${kv("Départ", `${fmt(r.from, 1)} mg/ml · ${new Date(r.start).toLocaleDateString("fr-FR")}`)}
+            ${kv("Objectif", `${fmt(r.to, 1)} mg/ml · ${end.toLocaleDateString("fr-FR")}`)}
+            ${kv("Temps restant", t.done ? "—" : formatDuration((end - Date.now()) / DAY_MS))}
+        </div>
+
+        <div class="sheet-actions">
+            <button class="btn danger" type="button" onclick="stopReduction()">${t.done ? "Terminer le plan" : "Arrêter le plan"}</button>
+            <button class="btn" type="button" onclick="go('prepare')">Préparer à ${fmt(t.value, 1)}</button>
+        </div>`);
+}
+
+function reductionChart() {
+    const r = data.reduction;
+    const W = 320, H = 170, L = 30, R = 10, T = 12, B = 24;
+    const t0 = new Date(r.start).getTime();
+    const t1 = new Date(r.end).getTime();
+    const now = Date.now();
+
+    const points = data.history
+        .filter(h => h.status !== "Jeté" && new Date(h.date) >= t0 && new Date(h.date) <= now)
+        .map(h => ({ t: new Date(h.date).getTime(), v: Number(h.nicotine) || 0 }));
+
+    const ymax = Math.max(r.from, ...points.map(p => p.v), 1) * 1.12;
+    const x = t => L + (Math.min(Math.max(t, t0), t1) - t0) / (t1 - t0) * (W - L - R);
+    const y = v => T + (1 - v / ymax) * (H - T - B);
+    const short = t => new Date(t).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+
+    const ticks = [...new Set([0, r.to, r.from].map(v => Math.round(v * 10) / 10))];
+    const nowClamped = Math.min(now, t1);
+    const doneTo = r.from + (r.to - r.from) * ((nowClamped - t0) / (t1 - t0));
+
+    return `
+        <svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbe du plan de réduction">
+            ${ticks.map(v => `
+                <line class="grid-line" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/>
+                <text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${fmt(v, 1)}</text>`).join("")}
+            <line class="plan" x1="${x(t0)}" y1="${y(r.from)}" x2="${x(t1)}" y2="${y(r.to)}"/>
+            <line class="done" x1="${x(t0)}" y1="${y(r.from)}" x2="${x(nowClamped)}" y2="${y(doneTo)}"/>
+            ${now < t1 ? `<line class="today" x1="${x(now)}" x2="${x(now)}" y1="${T}" y2="${H - B}"/>` : ""}
+            ${points.map(p => `<circle class="pt" cx="${x(p.t)}" cy="${y(p.v)}" r="4.5"/>`).join("")}
+            <text x="${L}" y="${H - 6}">${short(t0)}</text>
+            <text x="${W - R}" y="${H - 6}" text-anchor="end">${short(t1)}</text>
+            ${now < t1 ? `<text x="${x(now)}" y="${H - 6}" text-anchor="middle">auj.</text>` : ""}
+        </svg>`;
+}
+
+function startReduction(event) {
+    event.preventDefault();
+    const from = parseNum($("redFrom").value);
+    const to = parseNum($("redTo").value);
+    const weeks = Number($("redWeeks").dataset.value) || 8;
+
+    if (!(from > 0 && from <= BOOSTER_STRENGTH)) { $("redFrom").focus(); return fail("Taux actuel invalide"); }
+    if (!(to >= 0 && to < from)) { $("redTo").focus(); return fail("L'objectif doit être inférieur au taux actuel"); }
+
+    const start = new Date();
+    const end = new Date(start.getTime() + weeks * 7 * DAY_MS);
+
+    commit(`📉 Plan lancé : ${fmt(from, 1)} → ${fmt(to, 1)} mg/ml`, () => {
+        data.reduction = { start: start.toISOString(), end: end.toISOString(), from, to };
+    });
+
+    setNicotine(reductionTarget().value);
+    renderNicotine();
+}
+
+async function stopReduction() {
+    const done = reductionTarget()?.done;
+    if (!done) {
+        const ok = await ask({ title: "Arrêter le plan ?", message: "LiquidLab ne te proposera plus de taux du jour.", ok: "Arrêter", danger: true });
+        if (!ok) return;
+    }
+    commit(done ? "🎉 Plan terminé" : "Plan arrêté", () => { data.reduction = null; });
+    renderNicotine();
+}
+
+
+/* =========================================================
+   SANS TABAC
+========================================================= */
+
+function getQuitStats() {
+    const q = data.quit;
+    if (!q) return null;
+
+    const start = new Date(q.date);
+    const days = Math.max(0, (Date.now() - start) / DAY_MS);
+    const cigs = q.cigsPerDay * days;
+    const perDayTobacco = q.cigsPerDay / q.cigsPerPack * q.packPrice;
+    const tobacco = perDayTobacco * days;
+
+    /* Vape : recharges réellement suivies depuis l'arrêt… */
+    const refills = data.usage.events.filter(e => e.type === "refill" && new Date(e.date) >= start);
+    let vape = refills.reduce((t, e) => t + e.cost, 0);
+
+    /* …plus une estimation pour la période non suivie (avant la 1re recharge enregistrée). */
+    const s = getUsageStats();
+    const daily = s.mlPerDay ? s.mlPerDay * getUnitCosts().total : null;
+    const firstTracked = refills.length ? new Date(refills[refills.length - 1].date) : new Date();
+    const gapDays = Math.max(0, (firstTracked - start) / DAY_MS);
+    let estimated = false;
+
+    if (daily && gapDays > 1) {
+        vape += gapDays * daily;
+        estimated = true;
+    }
+
+    const vapePerDay = daily ?? (days >= 1 ? vape / days : 0);
+    const next = QUIT_MILESTONES.find(([d]) => d > days) || null;
+    const previous = [...QUIT_MILESTONES].reverse().find(([d]) => d <= days) || [0, ""];
+
+    return {
+        start, days, cigs, tobacco, vape, estimated,
+        net: tobacco - vape,
+        perDayTobacco,
+        perYearNet: (perDayTobacco - vapePerDay) * 365,
+        next, previous,
+        reached: QUIT_MILESTONES.filter(([d]) => d <= days)
+    };
+}
+
+function renderQuit() {
+    const st = getQuitStats();
+
+    if (!st) {
+        setHTML("quitBody", `
+            <div class="card">
+                <p style="margin:0;line-height:1.5">
+                    Compte les jours depuis ta dernière cigarette, les cigarettes évitées et
+                    <b>l'argent réellement économisé</b>, coût de la vape déduit.
+                </p>
+            </div>
+            ${quitForm()}`);
+        return;
+    }
+
+    const q = data.quit;
+    const nextPct = st.next ? (st.days - st.previous[0]) / (st.next[0] - st.previous[0]) : 1;
+
+    setHTML("quitBody", `
+        <div class="card" style="text-align:center">
+            <div class="big-stat">${fmt(Math.floor(st.days), 0)}</div>
+            <div style="font-weight:700;margin-top:4px">jour${Math.floor(st.days) > 1 ? "s" : ""} sans tabac</div>
+            <div class="muted small" style="margin-top:2px">depuis le ${st.start.toLocaleDateString("fr-FR", { dateStyle: "long" })}</div>
+        </div>
+
+        <div class="tiles" style="margin-top:12px">
+            <div class="tile" style="min-height:0">
+                <span class="t-label">🚬 Cigarettes évitées</span>
+                <span class="t-value">${fmt(st.cigs, 0)}</span>
+                <span class="t-sub">≈ ${fmt(st.cigs / q.cigsPerPack, 0)} paquets</span>
+            </div>
+            <div class="tile" style="min-height:0">
+                <span class="t-label">💶 Économie nette</span>
+                <span class="t-value ${st.net >= 0 ? "good" : "bad"}">${euro(st.net)}</span>
+                <span class="t-sub">≈ ${euro(st.perYearNet)} / an</span>
+            </div>
+        </div>
+
+        ${st.next ? `
+            <div class="card" style="margin-top:12px">
+                <div style="display:flex;justify-content:space-between;font-size:14px">
+                    <b>Prochain cap : ${st.next[1]}</b>
+                    <span class="muted">dans ${formatDuration(st.next[0] - st.days)}</span>
+                </div>
+                <div class="bar good" style="height:8px;margin-top:10px"><span style="width:${Math.round(nextPct * 100)}%"></span></div>
+            </div>` : ""}
+
+        <div class="section-title" style="font-size:17px"><span>Le détail</span></div>
+        <div class="card">
+            ${kv("Tabac non acheté", euro(st.tobacco))}
+            ${kv(`Dépensé en vape${st.estimated ? " (en partie estimé)" : ""}`, `−&nbsp;${euro(st.vape)}`)}
+            ${kv("Économie nette", euro(st.net), st.net >= 0 ? "good" : "bad", "total")}
+            ${kv("Tabac par jour, avant", euro(st.perDayTobacco))}
+        </div>
+
+        ${st.reached.length ? `
+            <div class="section-title" style="font-size:17px"><span>Caps franchis</span></div>
+            <div class="chips">${st.reached.map(([, label]) => `<span class="chip on" style="cursor:default">✓ ${label}</span>`).join("")}</div>` : ""}
+
+        <div class="sheet-actions" style="margin-top:22px">
+            <button class="btn danger" type="button" onclick="resetQuit()">Remettre à zéro</button>
+            <button class="btn" type="button" onclick="openSheet('Modifier', quitForm(true))">Modifier</button>
+        </div>
+        <div class="muted small" style="text-align:center;margin-top:10px">
+            Prix du paquet : ${euro(q.packPrice)} · ${fmt(q.cigsPerDay)} cigarettes par jour
+        </div>`);
+}
+
+function quitForm(inSheet = false) {
+    const q = data.quit;
+    const today = new Date();
+    const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+    return `
+        <form onsubmit="saveQuit(event)">
+            ${inSheet ? "" : '<div class="section-title" style="font-size:17px"><span>Ton arrêt</span></div>'}
+            <div class="card" ${inSheet ? 'style="box-shadow:none;padding:0;background:none"' : ""}>
+                <div class="field">
+                    <label for="quitDate">Date de ta dernière cigarette</label>
+                    <input id="quitDate" type="date" max="${iso(today)}" value="${q ? iso(new Date(q.date)) : iso(today)}">
+                </div>
+                <div class="field">
+                    <label for="quitCigs">Cigarettes fumées par jour, avant</label>
+                    <input id="quitCigs" inputmode="decimal" autocomplete="off" value="${q ? fmtInput(q.cigsPerDay) : ""}" placeholder="Ex : 15">
+                </div>
+                <div class="chips" style="margin:-4px 0 14px">
+                    ${[5, 10, 15, 20, 30].map(v => `<button class="chip" type="button" onclick="$('quitCigs').value='${v}'">${v}</button>`).join("")}
+                </div>
+                <div class="two">
+                    <div class="field">
+                        <label for="quitPrice">Prix du paquet (€)</label>
+                        <input id="quitPrice" inputmode="decimal" autocomplete="off" value="${q ? fmtInput(q.packPrice) : ""}" placeholder="Ex : 13">
+                    </div>
+                    <div class="field">
+                        <label for="quitPack">Cigarettes / paquet</label>
+                        <input id="quitPack" inputmode="numeric" autocomplete="off" value="${q ? q.cigsPerPack : 20}">
+                    </div>
+                </div>
+            </div>
+            <button class="btn primary full" style="margin-top:14px">${q ? "Enregistrer" : "Lancer le compteur"}</button>
+        </form>`;
+}
+
+function saveQuit(event) {
+    event.preventDefault();
+    const dateValue = $("quitDate").value;
+    const date = dateValue ? new Date(dateValue + "T00:00:00") : null;
+    const cigs = parseNum($("quitCigs").value);
+    const price = parseNum($("quitPrice").value);
+    const pack = parseNum($("quitPack").value);
+
+    if (!date || isNaN(date) || date > new Date()) { $("quitDate").focus(); return fail("Date invalide"); }
+    if (!(cigs > 0)) { $("quitCigs").focus(); return fail("Indique un nombre de cigarettes"); }
+    if (!(price >= 0)) { $("quitPrice").focus(); return fail("Indique le prix du paquet"); }
+    if (!(pack >= 1)) { $("quitPack").focus(); return fail("Nombre de cigarettes par paquet invalide"); }
+
+    closeSheet();
+    commit("🚭 Compteur enregistré", () => {
+        data.quit = { date: date.toISOString(), cigsPerDay: cigs, packPrice: price, cigsPerPack: Math.round(pack) };
+    });
+}
+
+async function resetQuit() {
+    const ok = await ask({ title: "Remettre à zéro ?", message: "Le compteur sera supprimé. Tu pourras le relancer avec une nouvelle date.", ok: "Remettre à zéro", danger: true });
+    if (ok) commit("Compteur remis à zéro", () => { data.quit = null; });
+}
+
+
+/* =========================================================
+   RACCOURCIS (app Raccourcis d'Apple, Siri, Toucher le dos)
+========================================================= */
+
+const SHORTCUT_ACTIONS = [
+    ["💧", "J'ai rechargé", "?action=refill", "Enregistre une recharge habituelle"],
+    ["💧", "Recharge de 1 ml", "?action=refill&ml=1", "Modifie le nombre après ml= pour une autre quantité"],
+    ["🔧", "Nouvelle résistance", "?action=coil", "Enregistre un changement de résistance"],
+    ["🧪", "Préparer", "?tab=prepare", "Ouvre directement l'écran Préparer"]
+];
+
+function appBaseUrl() { return location.href.split("#")[0].split("?")[0]; }
+
+function isStandalone() {
+    return navigator.standalone === true || window.matchMedia?.("(display-mode: standalone)").matches;
+}
+
+function renderShortcuts() {
+    const hosted = location.protocol === "http:" || location.protocol === "https:";
+    const base = appBaseUrl();
+    const standalone = isStandalone();
+
+    setHTML("shortcutsBody", `
+        <div class="card">
+            <p style="margin:0;line-height:1.5">
+                Enregistre une recharge <b>sans chercher l'app</b> : en disant
+                « Dis Siri, j'ai rechargé », avec une icône sur l'écran d'accueil,
+                ou en tapotant deux fois le dos de ton iPhone.
+            </p>
+        </div>
+
+        <div class="note ${standalone ? "bad" : "warn"}">
+            <b>À savoir sur iPhone :</b> l'app LiquidLab installée sur l'écran d'accueil et Safari ont
+            <b>chacun leurs propres données</b>. Un raccourci ouvre LiquidLab dans Safari :
+            il enregistre donc la recharge dans les données de Safari.
+            Pour en profiter, utilise LiquidLab dans Safari (tu peux y transférer tes données
+            avec <button class="link" type="button" onclick="go('backup')" style="padding:0">un lien de transfert</button>).
+            Sur Android, les raccourcis ouvrent bien l'app installée.
+        </div>
+
+        ${hosted ? "" : `<div class="note bad">Les raccourcis ne fonctionnent qu'avec la version en ligne de LiquidLab (GitHub Pages), pas avec un fichier ouvert en local.</div>`}
+
+        <div class="section-title" style="font-size:17px"><span>1. Copie une adresse</span></div>
+        <div class="list">
+            ${SHORTCUT_ACTIONS.map(([icon, title, query, hint]) => `
+                <div class="row" style="align-items:flex-start">
+                    <span class="row-icon">${icon}</span>
+                    <span class="row-main">
+                        <span class="row-title">${title}</span>
+                        <div class="row-sub">${hint}</div>
+                        <button class="code" type="button" onclick="copyShortcut(${jsArg(base + query)})">${esc(base + query)}</button>
+                    </span>
+                </div>`).join("")}
+        </div>
+
+        <div class="section-title" style="font-size:17px"><span>2. Crée le raccourci</span></div>
+        <div class="card">
+            <ol class="steps">
+                <li>Ouvre l'app <b>Raccourcis</b> et touche <b>＋</b>.</li>
+                <li>Ajoute l'action <b>« Ouvrir les URL »</b>.</li>
+                <li>Colle l'adresse copiée à la place de « URL ».</li>
+                <li>Renomme le raccourci, par exemple <b>« J'ai rechargé »</b>.</li>
+            </ol>
+            <div class="note good">🎙️ Ensuite, dis simplement <b>« Dis Siri, j'ai rechargé »</b>.</div>
+        </div>
+
+        <div class="section-title" style="font-size:17px"><span>3. Encore plus rapide</span></div>
+        <div class="list">
+            <div class="row plain">
+                <span class="row-main">
+                    <span class="row-title">📳 Toucher le dos de l'iPhone</span>
+                    <div class="row-sub">Réglages › Accessibilité › Toucher › Toucher le dos › Toucher deux fois, puis choisis ton raccourci.</div>
+                </span>
+            </div>
+            <div class="row plain">
+                <span class="row-main">
+                    <span class="row-title">🏠 Icône sur l'écran d'accueil</span>
+                    <div class="row-sub">Dans Raccourcis, maintiens le raccourci › Partager › Sur l'écran d'accueil.</div>
+                </span>
+            </div>
+            <div class="row plain">
+                <span class="row-main">
+                    <span class="row-title">🔲 Widget</span>
+                    <div class="row-sub">Ajoute le widget Raccourcis sur l'écran d'accueil ou l'écran verrouillé.</div>
+                </span>
+            </div>
+        </div>`);
+}
+
+async function copyShortcut(url) {
+    if (await copyText(url)) toast("📋 Adresse copiée : colle-la dans Raccourcis");
+}
+
+function dataIsEmpty() {
+    return !data.usage.events.length && !data.aromas.length && !data.history.length && !data.baseMl && !data.boosters;
+}
+
+/* Actions déclenchées par une adresse (?action=…), depuis Raccourcis ou Siri. */
+async function handleUrlAction(params) {
+    const action = params.get("action");
+    if (!action) return;
+
+    go("home");
+
+    if (dataIsEmpty()) {
+        const ok = await ask({
+            icon: "🤔",
+            title: "Aucune donnée ici",
+            message: "Ce navigateur ne contient pas encore tes données LiquidLab (sur iPhone, Safari et l'app de l'écran d'accueil sont séparés). Enregistrer quand même ?",
+            ok: "Enregistrer"
+        });
+        if (!ok) return;
+    }
+
+    if (action === "refill") {
+        const ml = parseNum(params.get("ml"));
+        logRefill(ml > 0 ? ml : undefined);
+        popHero();
+    }
+    else if (action === "coil") {
+        logCoilChange();
+    }
+}
+
+
+/* =========================================================
    RENDU GLOBAL
 ========================================================= */
 
@@ -3540,6 +4375,9 @@ function renderAll() {
     renderMoney();
     renderJournal();
     renderBackup();
+    renderNicotine();
+    renderQuit();
+    renderShortcuts();
     renderBadges();
 }
 
@@ -3563,6 +4401,10 @@ function renderBadges() {
 
 (function init() {
     $("devButton").hidden = !DEV_MODE;
+    /* Plan de réduction actif : le taux du jour est proposé par défaut. */
+    const red = reductionTarget();
+    if (red) cs.nic = red.value;
+
     $("mixNicotine").value = fmtInput(cs.nic);
 
     const lastAroma = data.aromas.find(a => a.id === cs.aromaId && a.stockMl > 0);
@@ -3581,11 +4423,12 @@ function renderBadges() {
     if (!page) { try { page = localStorage.getItem(UI_KEY); } catch {} }
     go(page || "home");
 
-    if (params.get("action") === "refill") { go("home"); logRefill(); }
+    handleUrlAction(params);
 
     if (params.has("tab") || params.has("action")) {
         params.delete("tab");
         params.delete("action");
+        params.delete("ml");
         const qs = params.toString();
         try { history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash); } catch {}
     }
