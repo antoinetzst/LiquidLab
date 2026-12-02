@@ -25,6 +25,26 @@ L'application fonctionne entièrement côté navigateur, sans serveur applicatif
 - 📱 Interface adaptée à Safari sur iPhone
 - 📴 Possibilité de fonctionnement hors ligne avec un Service Worker
 - 📲 Installation comme webapp / PWA
+- 🔧 Suivi des recharges, de l'usure de la résistance, de l'épargne et de la prochaine commande
+- ↩️ Annulation immédiate de chaque action depuis la notification
+- 🪄 Ajustement automatique de la quantité d'arôme au stock disponible
+- ↻ « Refaire » une préparation depuis l'historique
+
+## 🆕 Nouveautés 4.0 — refonte de l'interface
+
+LiquidLab 4 est pensé autour des gestes du quotidien :
+
+- **Accueil** : un grand bouton « J'ai rechargé » (un seul toucher), l'usure de la résistance en anneau, les seules alertes utiles du moment (résistance à changer, commande à passer, sauvegarde), le liquide prêt, la somme à mettre de côté et la prochaine commande.
+- **Préparer** en deux décisions : l'arôme, puis la nicotine (sélecteur −/+ et préréglages). Bouton « ↻ Refaire mon dernier liquide ». Quantité et dosage d'arôme rangés dans « Options ». Recette affichée en barre de proportions base / boosters / arôme.
+- **Préparation guidée** plein écran : une étape = un grand chiffre coloré, bouton « C'est versé », retour possible, écran maintenu allumé.
+- **Stocks** : une ligne par ingrédient (base, boosters, résistances, arômes) ; un toucher ouvre un panneau ±. Autonomie en jours et date de commande conseillée.
+- **Plus** : historique, argent (cagnotte, coût par ml), journal, sauvegarde, réglages.
+- Thème clair inspiré de l'icône, **thème sombre automatique**.
+- Plus aucune fenêtre `alert` / `confirm` / `prompt` ; chaque action peut être **annulée** depuis la notification.
+- Saisie décimale avec virgule, partage natif de la sauvegarde (Fichiers, AirDrop…), rappel de sauvegarde après 30 jours.
+- Service Worker : bascule sur le cache après 3,5 s de réseau lent, notification de nouvelle version.
+
+Les données des versions 2.x et 3.x sont reprises telles quelles (même clé `localStorage`, même format de sauvegarde `LIQUIDLAB2:`).
 
 ## 🧮 Logique de calcul
 
@@ -179,7 +199,7 @@ Lors d'une mise à jour importante de l'application, penser à changer le nom/ve
 Exemple :
 
 ```javascript
-const CACHE_NAME = "liquidlab-v3";
+const APP_VERSION = "4.0.0"; // à garder identique dans index.html
 ```
 
 ## 📱 Saisie sur iPhone
